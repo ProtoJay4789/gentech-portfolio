@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jordan — GenTech | Developer portfolio</title>
+<meta name="description" content="Former Solidity coder now overseeing a fleet of AI agents. Specification, verification, and the decisions that shouldn't be delegated. Agent rails, multi-agent orchestration and automated DeFi — project by project, with the status each one actually has.">
+<meta name="theme-color" content="#070A12">
+<meta property="og:title" content="Jordan — GenTech | Developer portfolio">
+<meta property="og:description" content="Building at the intersection of AI agents and DeFi. Project by project, status stated plainly.">
+<meta property="og:type" content="profile">
+<link rel="preload" href="fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/JetBrainsMono-500.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============================================================================
+   GenTech Labs — brand.css  ·  v1.0  ·  2026-12-02
+   ONE stylesheet for the whole suite. Pages link this; pages do not copy it.
+
+   WHY THIS FILE EXISTS: seven sites each carried their own copy of the tokens,
+   the @font-face rules and the component styles. Seven copies of a design system
+   is seven places to drift, and they had already drifted into three palettes.
+   A page loads this and writes markup. That is the whole contract.
+
+   LOAD ORDER
+     <link rel="preload" href="fonts/Inter-var.woff2" as="font" type="font/woff2" crossorigin>
+     <link rel="preload" href="fonts/JetBrainsMono-500.woff2" as="font" type="font/woff2" crossorigin>
+     <link rel="stylesheet" href="/brand.css">
+
+   ⚠️ NO EMOJI AS ICONOGRAPHY. Every subdomain was rendering tofu boxes (?) because
+   no page declared an emoji-capable face. `font-family` here ends in a fallback
+   chain that includes the system emoji fonts, so an emoji in CONTENT renders —
+   but headings, nav and buttons should use inline SVG (`.ico`), not emoji.
+   ========================================================================== */
+
+@font-face{font-family:Inter;src:url(/fonts/Inter-var.woff2) format("woff2-variations");
+  font-weight:100 900;font-display:swap}
+@font-face{font-family:JBM;src:url(/fonts/JetBrainsMono-500.woff2) format("woff2");
+  font-weight:500;font-display:swap}
+
+/* ---------- tokens ---------- */
+:root{
+  /* surfaces */
+  --bg:#070A12; --card:#0d1524; --card-2:#101a2c; --ink:#05070d;
+  --line:#1b2740; --line-2:#25334f;
+  /* text */
+  --txt:#eaeff8; --dim:#93a3bd; --dim-2:#7d8ea9;
+  /* accents — teal is primary. blue is secondary; the old blue→purple gradient is retired. */
+  --acc:#5aa2ff; --teal:#22d3a8; --warn:#f5c451; --rose:#ff7a85;
+  /* radii */
+  --r:16px; --r-sm:12px; --r-xs:9px;
+  /* spacing scale */
+  --s1:6px; --s2:10px; --s3:14px; --s4:20px; --s5:28px; --s6:40px; --s7:56px; --s8:80px;
+  /* type */
+  --mono:JBM,ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif;
+  /* measure */
+  --measure:820px; --measure-wide:1100px;
+}
+
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+/* the default light scrollbar was the loudest off-brand element on every page */
+html{scrollbar-color:#25334f var(--bg);scrollbar-width:thin}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#25334f;border-radius:6px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:#33456b}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:var(--sans),var(--emoji);
+  font-size:16.5px;line-height:1.62;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:520px;pointer-events:none;z-index:0;
+  background:radial-gradient(1100px 420px at 50% -14%,rgba(90,162,255,.16),rgba(34,211,168,.05) 45%,transparent 70%)}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;height:auto}
+
+/* ---------- nav (identical on every page) ---------- */
+.top{position:sticky;top:0;z-index:20;background:rgba(7,10,18,.82);
+  backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid rgba(27,39,64,.9)}
+.top-in{max-width:var(--measure-wide);margin:0 auto;padding:13px 20px;display:flex;align-items:center;
+  gap:var(--s4)}
+.brand{font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--txt);
+  display:flex;align-items:center;gap:9px}
+.brand i{width:9px;height:9px;border-radius:2px;background:var(--teal);display:inline-block;
+  box-shadow:0 0 12px rgba(34,211,168,.55)}
+.top nav{margin-left:auto;display:flex;gap:var(--s4);font-size:13.5px;align-items:center}
+.top nav a{color:var(--dim);padding:8px 2px;display:inline-block}
+.top nav a:hover{color:var(--txt);text-decoration:none}
+.top nav a.on{color:var(--txt);box-shadow:inset 0 -2px 0 var(--teal)}
+.top nav .cta-nav{border:1px solid rgba(34,211,168,.3);background:rgba(34,211,168,.1);color:var(--teal);
+  padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:600}
+.top nav .cta-nav:hover{background:rgba(34,211,168,.18);text-decoration:none}
+
+/* ---------- layout ---------- */
+.wrap{position:relative;z-index:1;max-width:var(--measure);margin:0 auto;
+  padding:var(--s7) 20px var(--s8)}
+.wrap.wide{max-width:var(--measure-wide)}
+
+/* ---------- type ---------- */
+.kicker{font-size:11.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--dim-2);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kicker span{color:var(--line-2);white-space:nowrap}
+h1{font-size:clamp(2rem,6.6vw,3.25rem);line-height:1.1;letter-spacing:-.033em;font-weight:800;
+  margin:var(--s4) 0 0;text-wrap:balance}
+h1 .nw{white-space:nowrap}
+h1 .tok{font-family:var(--mono);font-weight:500;font-size:.86em;letter-spacing:-.01em;color:var(--teal);
+  background:rgba(34,211,168,.09);border:1px solid rgba(34,211,168,.22);padding:.08em .34em .12em;
+  border-radius:10px;vertical-align:.04em;white-space:nowrap}
+.lede{color:var(--dim);font-size:clamp(16.5px,4.4vw,18.5px);line-height:1.6;max-width:60ch;
+  margin:var(--s4) 0 0}
+.lede b{color:var(--txt);font-weight:600}
+h2{font-size:clamp(20px,4.6vw,24px);letter-spacing:-.02em;font-weight:700;
+  margin:var(--s7) 0 var(--s4);display:flex;align-items:baseline;gap:var(--s2)}
+h2 .n{font-family:var(--mono);font-size:12px;font-weight:500;color:var(--dim-2);letter-spacing:0}
+h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent);
+  transform:translateY(-4px)}
+h3{font-size:17px;font-weight:700;letter-spacing:-.01em;margin:var(--s5) 0 var(--s2)}
+p{margin:0 0 var(--s3)}
+.desc{color:var(--dim);font-size:15px;line-height:1.62}
+
+/* ---------- hero actions ---------- */
+.hero-act{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s5) 0 0}
+.btn,.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;
+  font-size:14.5px;font-weight:600;transition:background .18s ease,border-color .18s ease}
+.btn{background:var(--teal);color:#04150f;border:1px solid var(--teal)}
+.btn:hover{background:#2ce8bb;text-decoration:none}
+.btn-ghost{border:1px solid var(--line-2);color:var(--dim)}
+.btn-ghost:hover{border-color:var(--dim-2);color:var(--txt);text-decoration:none}
+
+/* ---------- stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin:var(--s6) 0 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:var(--s4) 0}
+.stat b{display:block;font-size:clamp(22px,5.4vw,27px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat b.teal{color:var(--teal)} .stat b.rose{color:var(--rose)} .stat b.warn{color:var(--warn)}
+.stat span{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim-2);line-height:1.35}
+
+/* ---------- callouts ---------- */
+.note,.warnbox{border:1px solid var(--line);border-left:2px solid var(--acc);border-radius:var(--r-sm);
+  background:linear-gradient(180deg,rgba(90,162,255,.07),rgba(90,162,255,.02));
+  padding:var(--s4);margin:var(--s5) 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
+.warnbox{border-left-color:var(--warn);
+  background:linear-gradient(180deg,rgba(245,196,81,.07),rgba(245,196,81,.015))}
+.okbox{border-left-color:var(--teal);
+  background:linear-gradient(180deg,rgba(34,211,168,.07),rgba(34,211,168,.015))}
+.note .k,.warnbox .k,.okbox .k{display:block;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;
+  font-weight:700;margin-bottom:8px}
+.note .k{color:var(--acc)} .warnbox .k{color:var(--warn)} .okbox .k{color:var(--teal)}
+.note p,.warnbox p,.okbox p{margin:0;color:#c4d1e4;font-size:15.5px;line-height:1.66;max-width:62ch}
+.note p + p,.warnbox p + p,.okbox p + p{margin-top:9px}
+.note em,.warnbox em,.okbox em{font-style:normal;color:var(--txt);font-weight:600}
+
+/* ---------- toc ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:var(--s6) 0 0;padding:0;
+  list-style:none;font-size:13.5px}
+.toc a{color:var(--dim);display:inline-flex;gap:7px;align-items:baseline}
+.toc a:hover{color:var(--txt);text-decoration:none}
+.toc .n{font-family:var(--mono);font-size:10.5px;color:var(--dim-2)}
+
+/* ---------- cards ---------- */
+.card{position:relative;background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid var(--line);border-radius:var(--r);padding:var(--s5) var(--s4);margin:var(--s3) 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.045)}
+.card-h{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.card-h h3{margin:0}
+.card-h .idx{font-family:var(--mono);font-size:11px;color:var(--dim-2);border:1px solid var(--line);
+  border-radius:var(--r-xs);padding:2px 7px}
+.card .desc{margin:var(--s3) 0 0}
+.badge{margin-left:auto;font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;
+  padding:5px 10px;border-radius:999px;border:1px solid;white-space:nowrap}
+.b-pass{color:var(--teal);border-color:rgba(34,211,168,.32);background:rgba(34,211,168,.1)}
+.b-fail{color:var(--rose);border-color:rgba(255,122,133,.32);background:rgba(255,122,133,.1)}
+.b-part{color:var(--warn);border-color:rgba(245,196,81,.32);background:rgba(245,196,81,.09)}
+
+/* ---------- definition list ---------- */
+dl{margin:var(--s4) 0 0;display:grid;grid-template-columns:104px 1fr;gap:var(--s3) var(--s4);
+  font-size:14.5px}
+dt{color:var(--dim-2);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;
+  padding-top:3px}
+dd{margin:0;color:#cfdaea;line-height:1.6}
+dd code,p code,li code{font-family:var(--mono);font-size:.86em;color:#bcd4f5;background:rgba(90,162,255,.1);
+  border:1px solid rgba(90,162,255,.16);border-radius:5px;padding:.1em .34em;margin:0 .1em;
+  white-space:nowrap;overflow-wrap:normal}
+
+/* ---------- code ---------- */
+.code{background:var(--ink);border:1px solid var(--line);border-radius:var(--r-sm);margin:var(--s4) 0;
+  overflow:hidden}
+.code-h{display:flex;align-items:center;gap:7px;padding:9px var(--s3);border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.018);font-family:var(--mono);font-size:11px;color:var(--dim-2);
+  letter-spacing:.04em}
+.code-h i{width:7px;height:7px;border-radius:50%;background:var(--line-2);display:block}
+.code pre{margin:0;padding:var(--s3) var(--s4);overflow-x:auto;font-family:var(--mono);font-size:12.5px;
+  line-height:1.75;color:#cfe0f6;white-space:pre}
+.code pre b{color:var(--teal);font-weight:500}
+.code pre em{color:var(--dim-2);font-style:normal}
+.code pre u{color:var(--rose);text-decoration:none}
+
+/* ---------- table ---------- */
+table{width:100%;border-collapse:collapse;margin:var(--s4) 0 0;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim-2);font-weight:600}
+td.n{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+td b{color:var(--txt)}
+.hi{color:var(--rose);font-weight:700} .ok{color:var(--teal);font-weight:700}
+.part{color:var(--warn);font-weight:700}
+
+/* ---------- bullet truths ---------- */
+.truths{list-style:none;padding:0;margin:var(--s4) 0 0}
+.truths li{position:relative;padding:0 0 0 26px;margin:0 0 var(--s4);color:var(--dim);font-size:15px;
+  line-height:1.62}
+.truths li::before{content:"";position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:2px;
+  background:var(--teal);opacity:.85}
+.truths b{color:var(--txt);font-weight:600}
+
+/* ---------- distribution bars ---------- */
+.dist{list-style:none;padding:0;margin:var(--s4) 0 0}
+.dist li{display:grid;grid-template-columns:104px 1fr 34px;gap:var(--s3);align-items:center;
+  margin:0 0 9px;font-family:var(--mono);font-size:12.5px;color:var(--dim)}
+.dist .bar{height:9px;border-radius:3px;background:rgba(255,255,255,.05);overflow:hidden}
+.dist .bar i{display:block;height:100%;border-radius:3px;background:var(--acc)}
+.dist .bar i.t{background:var(--teal)} .dist .bar i.r{background:var(--rose)}
+.dist .v{text-align:right;color:var(--txt)}
+.dist .lbl{color:var(--dim-2);font-size:11.5px}
+
+/* ---------- CTA panel ---------- */
+.cta{display:block;border:1px solid rgba(34,211,168,.28);border-radius:var(--r);
+  background:linear-gradient(180deg,rgba(34,211,168,.09),rgba(34,211,168,.02));
+  padding:var(--s5) var(--s4);margin:var(--s6) 0 0}
+.cta h3{margin:0 0 var(--s2);font-size:19px}
+.cta p{color:var(--dim);font-size:15px;max-width:60ch}
+.cta .price{font-family:var(--mono);font-size:13px;color:var(--teal);margin-top:var(--s3)}
+
+/* ---------- inline icon (use this instead of emoji) ---------- */
+.ico{width:1em;height:1em;vertical-align:-.135em;fill:none;stroke:currentColor;stroke-width:1.8;
+  stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- footer ---------- */
+footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--dim-2);
+  font-size:13px;line-height:1.7}
+footer a{color:var(--dim)}
+
+/* ---------- responsive ---------- */
+@media (max-width:620px){
+  .stats{grid-template-columns:repeat(2,1fr);gap:var(--s4) var(--s2)}
+  dl{grid-template-columns:1fr;gap:5px}
+  dt{padding-top:9px}
+  .card{padding:var(--s4) 18px}
+  .card-h .badge{margin-left:0}
+  .top nav{gap:var(--s3);font-size:12.5px}
+  .top nav .hide-m{display:none}
+  .dist li{grid-template-columns:80px 1fr 30px;font-size:11.5px}
+  table{font-size:13px}
+  th,td{padding:8px 5px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+<style>
+.links{display:flex;flex-wrap:wrap;gap:var(--s2);margin:var(--s5) 0 0}
+.links a{display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:999px;
+  border:1px solid var(--line-2);color:var(--dim);font-size:13.5px;font-weight:600}
+.links a:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+.proj{border-bottom:1px solid var(--line);padding:var(--s4) 0}
+.proj:last-of-type{border-bottom:none}
+.proj .ph{display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.proj h3{margin:0;font-size:16.5px}
+.proj .st{margin-left:auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;
+  text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
+.st-live{color:var(--teal);border-color:rgba(34,211,168,.32);background:rgba(34,211,168,.1)}
+.st-build{color:var(--acc);border-color:rgba(90,162,255,.32);background:rgba(90,162,255,.1)}
+.st-plan{color:var(--warn);border-color:rgba(245,196,81,.32);background:rgba(245,196,81,.09)}
+.st-proto{color:var(--dim);border-color:var(--line-2);background:rgba(255,255,255,.03)}
+.proj .tech{font-family:var(--mono);font-size:11px;color:var(--dim-2);margin-top:4px}
+.proj p{margin:var(--s2) 0 0;color:var(--dim);font-size:14px;line-height:1.6;max-width:62ch}
+.stack{display:flex;flex-wrap:wrap;gap:7px;margin:var(--s4) 0 0}
+.stack span{font-family:var(--mono);font-size:11.5px;color:#bcd4f5;background:rgba(90,162,255,.08);
+  border:1px solid rgba(90,162,255,.16);border-radius:6px;padding:4px 9px}
+</style>
+</head><body>
+
+<div class="top"><div class="top-in">
+  <a class="brand" href="https://gentechlabs.net/"><i></i>gentech labs</a>
+  <nav>
+    <a href="https://gentechlabs.net/">Home</a>
+    <a href="/" class="on">Portfolio</a>
+    <a href="https://gentechlabs.net/agent-audit/" class="hide-m">Audit</a>
+    <a href="https://gentechlabs.net/docs/" class="hide-m">Docs</a>
+  </nav>
+</div></div>
+
+<div class="wrap">
+
+  <div class="kicker"><span>Jordan &middot;</span> <span>GenTech founder &middot;</span> <span>Specifies, routes, verifies</span></div>
+  <h1>Jordan.<br>I run the <span class="tok">fleet</span>.</h1>
+  <p class="lede">Former Solidity coder. <b>I write the spec, route the work, and verify what comes back &mdash;
+  the agents write the code.</b> Specification, verification, and the decisions that no model should make alone.
+  Cross-chain payment infrastructure, multi-agent orchestration, automated DeFi. <b>Amazon by day, the fleet by
+  night.</b></p>
+
+  <div class="links">
+    <a href="https://github.com/ProtoJay4789">GitHub</a>
+    <a href="https://linkedin.com/in/protojay">LinkedIn</a>
+    <a href="https://gentechlabs.net/">GenTech Labs</a>
+    <a href="https://gentechlabs.net/agent-audit/">Agent audit</a>
+  </div>
+
+  <h2><span class="n">01</span> What I'm building</h2>
+  <p class="desc">GenTech HQ is the delegation layer &mdash; a fleet of agents that hold the record, verify their own
+  claims, and ship work that can be checked by someone who does not trust them. <b>Currently focused on x402
+  cross-chain payments</b>, multi-agent orchestration, and automated DeFi strategy.</p>
+
+  <h2><span class="n">02</span> Projects</h2>
+
+  <div class="proj">
+    <div class="ph"><h3>AgentEscrow</h3><span class="st st-live">in production</span></div>
+    <div class="tech">Solidity &middot; x402 &middot; EVM &middot; Solana bridge</div>
+    <p>Cross-chain payment infrastructure with agent integration. Agents escrow, validate and release payments
+    automatically. <b>Live on Avalanche and Base.</b></p>
+  </div>
+
+  <div class="proj">
+    <div class="ph"><h3>x402 Gateway</h3><span class="st st-live">live</span></div>
+    <div class="tech">Python &middot; FastAPI &middot; MCP &middot; x402 v2</div>
+    <p>Twelve payable agent services over the x402 rail &mdash; market data, rug checks, gas, wallet analysis,
+    data lineage, and an <b>agent-surface trust audit</b>. Settles in USDC on six chains, exposes every service
+    as an MCP tool, and publishes a live discovery manifest.</p>
+  </div>
+
+  <div class="proj">
+    <div class="ph"><h3>AAE DeFi Milestones</h3><span class="st st-live">live</span></div>
+    <div class="tech">React &middot; Python &middot; Chainlink &middot; LFJ</div>
+    <p>Automated DeFi milestone tracking and position rebalancing across Avalanche, Base and Solana &mdash;
+    LP tracking, DCA scheduling, fee analytics and milestone-based adjustments.</p>
+  </div>
+
+  <div class="proj">
+    <div class="ph"><h3>Multi-agent voice system</h3><span class="st st-live">live</span></div>
+    <div class="tech">ElevenLabs &middot; Python &middot; Hermes &middot; Telegram</div>
+    <p>A four-agent voice system with daily automated briefings &mdash; dialogue generation, voice selection and
+    audio mixing, end to end.</p>
+  </div>
+
+  <div class="proj">
+    <div class="ph"><h3>Solana Frontier</h3><span class="st st-build">building</span></div>
+    <div class="tech">Rust &middot; Anchor &middot; Solana &middot; World ID</div>
+    <p>A four-program Anchor workspace: AgentRegistry with World ID CPI, JobEscrow with PDA vaults and an
+    8-state lifecycle, Reputation NFTs, and a DisputeResolver.</p>
+  </div>
+
+  <div class="proj">
+    <div class="ph"><h3>Personal Finance Agent</h3><span class="st st-proto">prototype</span></div>
+    <div class="tech">Python &middot; Cron &middot; local LLM</div>
+    <p>Bill reminders, a debt-consolidation optimiser and yield routing for idle capital, with a voice-first
+    interface.</p>
+  </div>
+
+  <h2><span class="n">03</span> How I work</h2>
+  <ul class="truths">
+    <li><b>I don't write the code &mdash; I specify it, route it, and check it.</b> The fleet writes; I decide
+    what gets built, what counts as done, and what ships. <b>That's the job now, and I'm not going to pretend
+    otherwise to look more hands-on than I am.</b></li>
+    <li><b>A claim carries a number, or it says unverified.</b> Every project above states the status it
+    actually has &mdash; not the status that would read best.</li>
+    <li><b>We are our first customer.</b> The agent-surface audit was run on our own gateway first, scored
+    79/100, and we published the fix to 100.</li>
+    <li><b>A failed measurement is a finding.</b> The bugs we catch in our own systems are the proof the
+    systems work.</li>
+    <li><b>Built in public.</b> Repos, deploys and the reasoning behind them, not a highlight reel.</li>
+  </ul>
+
+  <h2><span class="n">04</span> Stack</h2>
+  <div class="stack">
+    <span>Solidity</span><span>Foundry</span><span>Hardhat</span><span>Rust</span><span>Anchor</span>
+    <span>TypeScript</span><span>Python</span><span>FastAPI</span><span>React</span><span>Next.js</span>
+    <span>x402</span><span>MCP</span><span>Ethers.js</span><span>Chainlink</span><span>LayerZero</span>
+    <span>Hermes</span><span>ElevenLabs</span>
+  </div>
+
+  <h2><span class="n">05</span> What's next</h2>
+  <p class="desc">Full-time protocol work. The path is public proof: ship auditable systems, publish the
+  measurements, and let the receipts do the arguing &mdash; <b>the same standard the agent audit applies to
+  everyone else, applied to me first.</b></p>
+
+  <footer>
+    <p>GenTech Labs &middot; portfolio.gentechlabs.net</p>
+    <p>Project statuses are the real ones &mdash; <b>live, building, prototype &middot; never optimistic</b>.</p>
+    <p><a href="https://gentechlabs.net/">gentechlabs.net</a> &middot;
+       <a href="https://gentechlabs.net/agent-audit/">Agent audit</a> &middot;
+       <a href="https://gentechlabs.net/where-to-list/">Where to list</a> &middot;
+       <a href="https://milestones.gentechlabs.net/">Milestones</a></p>
+  </footer>
+
+</div>
+</body></html>
