@@ -24,3 +24,8 @@ those, it belongs in a private repository, not this one.
 ## Canonical site
 
 The live site is **https://portfolio.gentechlabs.net** — this repo is a mirror for the GitHub profile.
+
+## Licence scope
+
+The **MIT licence covers the page's code**. The name, logo and personal biography are the author's and are not
+licensed for reuse.
